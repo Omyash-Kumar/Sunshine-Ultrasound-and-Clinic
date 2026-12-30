@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ultrasound &amp; Health Consultations</title>
+    <meta
+      name="description"
+      content="Explore ultrasound scans and health consultations, check clinic hours and directions, and request an appointment through WhatsApp."
+    />
+    <meta name="theme-color" content="#096dd9" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="clinic.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home"
+          ><svg
+            viewBox="0 0 48 44"
+            fill="none"
+            stroke-width="5"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path stroke="#0974d9" d="M9 26C-6 10 12-4 24 10C36-4 54 10 39 26L24 40 16 32" />
+            <path stroke="#08b695" stroke-width="3.7" d="M3 23h12l4-8 6 15 4-10 2 3h7" /></svg
+          ><span id="brand"></span
+        ></a>
+        <small id="demo" hidden>Demo content</small>
+        <nav id="navigation">
+          <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a
+          ><a href="#contact">Contact</a><a class="mobileBook" href="#book">Book Appointment</a>
+        </nav>
+        <a class="button headBook" href="#book"><i data-icon="calendar"></i>Book Appointment</a>
+        <button id="toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">
+          <i data-icon="menu"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="home">
+        <div class="wrap hero">
+          <div>
+            <h1 id="heading"></h1>
+            <p data-field="introduction"></p>
+            <div class="actions">
+              <a class="button" href="#book"><i data-icon="calendar"></i>Book Appointment</a>
+              <a class="button outline call" href="#"><i data-icon="phone"></i>Call Now</a>
+            </div>
+            <div class="notice">
+              <i data-icon="shield"></i>Prenatal sex determination is not done here. It is illegal.
+            </div>
+          </div>
+          <div class="photo">
+            <img
+              src="clinic.png"
+              width="1402"
+              height="1122"
+              alt="Illustrative scene of a doctor discussing an ultrasound with a patient"
+            />
+            <div class="timing">
+              <i data-icon="clock"></i>
+              <div><strong>Clinic Hours</strong><span data-hours></span><span data-tuesday></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="services" class="wrap block">
+        <h2>Our Services</h2>
+        <div class="line"></div>
+        <div id="cards"></div>
+        <p>Fees for all services — <b data-field="fees"></b></p>
+      </section>
+      <section id="about">
+        <div class="wrap block split">
+          <div>
+            <h2>About the Clinic</h2>
+            <p data-field="about"></p>
+          </div>
+          <div id="doctors"></div>
+        </div>
+      </section>
+      <section id="book" class="wrap block split">
+        <div>
+          <h2>Book Appointment</h2>
+          <p>
+            Choose a service and a preferred time. You can review your WhatsApp message before sharing it.
+          </p>
+          <p><strong>Your appointment is confirmed only after the clinic replies.</strong></p>
+          <p class="demoOnly" hidden>This demo only previews your message. Nothing will be sent.</p>
+        </div>
+        <form id="request" autocomplete="off">
+          <label
+            >Full name<input id="patient" required maxlength="80" pattern=".*\S.*" placeholder="Your name"
+          /></label>
+          <label
+            >Phone number<input id="phone" type="tel" required maxlength="22" placeholder="Your phone number"
+          /></label>
+          <label class="full"
+            >Service<select id="service" required>
+              <option value="">Choose a service</option>
+            </select></label
+          >
+          <label>Preferred date<input type="date" id="date" required /></label>
+          <label>Preferred time (IST)<input type="time" id="time" required /></label>
+          <label class="full"
+            >Message (optional)<textarea
+              id="message"
+              maxlength="500"
+              rows="3"
+              placeholder="Anything else you’d like us to know?"
+            ></textarea>
+          </label>
+          <button class="button full"><i data-icon="chat"></i>Preview WhatsApp Message</button>
+        </form>
+      </section>
+      <section id="contact">
+        <div class="wrap block split">
+          <div>
+            <h2>Contact Us</h2>
+            <p><i data-icon="pin"></i><span data-field="address"></span></p>
+            <p>
+              <i data-icon="clock"></i><span><span data-hours></span><br /><span data-tuesday></span></span>
+            </p>
+            <p><i data-icon="phone"></i><a class="call" data-field="phone"></a></p>
+            <p><i data-icon="mail"></i><a id="mail" data-field="email"></a></p>
+          </div>
+          <div class="map">
+            <iframe
+              title="Clinic location in satellite view"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <a target="_blank" rel="noopener noreferrer"
+              ><i data-icon="pin"></i><strong data-field="mapLabel"></strong
+              ><span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog aria-labelledby="dialogTitle">
+      <h2 id="dialogTitle">WhatsApp preview</h2>
+      <pre id="preview"></pre>
+      <p class="demoOnly" hidden>Demo only. Nothing has been sent.</p>
+      <p>Your appointment is confirmed only after the clinic replies.</p>
+      <div class="actions">
+        <button class="button outline" id="edit">Edit details</button
+        ><a class="button" id="send" hidden target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+      </div>
+    </dialog>
+  </body>
+</html>

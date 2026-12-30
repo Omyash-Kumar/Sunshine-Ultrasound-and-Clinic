@@ -2,7 +2,7 @@ const clinic = {
   demo: false,
   sampleContent: false,
   name: 'Sunshine Ultrasound and Clinic',
-  address: 'Tulsi Deep Comlex, opposite Naya Bazar Narop, Piska Nagri, Nagri, Jharkhand 835303',
+  address: 'Tulsi Deep Comlex, opposite Naya Bazar Naro, Piska Nagri, Nagri, Jharkhand 835303',
   phone: '+91 94530 35046',
   email: 'tulikasonali@gmail.com',
   timeZone: 'Asia/Kolkata',
